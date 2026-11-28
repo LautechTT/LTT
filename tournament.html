@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="End-of-the-Year Table Tennis Competition — LAUTECH Smashers, Ogbomoso.">
+  <meta name="theme-color" content="#050505">
+  <title>Tournament | LAUTECH Smashers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --white: #ffffff;
+      --muted: #a1a1aa;
+      --dark: #111111;
+      --card: #171717;
+      --border: #292929;
+      --black: #050505;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .display { font-family: "Space Grotesk", sans-serif; }
+
+    /* NAVIGATION */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 76px; background: rgba(5,5,5,.88);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner {
+      max-width: 1400px; height: 100%; margin: auto; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 30px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo { width: 46px; height: 46px; object-fit: contain; flex-shrink: 0; }
+    .brand-name {
+      font-family: "Space Grotesk", sans-serif; font-size: 14px; font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+    }
+    .brand-name span { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: #d4d4d8; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .06em; transition: color .25s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--red); color: #fff; padding: 12px 19px;
+      font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em;
+      transition: transform .25s ease, background .25s ease;
+    }
+    .nav-cta:hover { background: #ef2b2b; transform: translateY(-2px); }
+    .menu-btn {
+      display: none; border: 0; background: transparent; color: white;
+      font-size: 25px; cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 78svh; display: flex; align-items: flex-end;
+      overflow: hidden; background: #000;
+    }
+    .hero-image {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.90), rgba(0,0,0,.55) 58%, rgba(0,0,0,.38)),
+        linear-gradient(0deg, rgba(5,5,5,1), rgba(5,5,5,.08) 60%),
+        url("assets/images/lautech-smashers-team.jpg");
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      transform: scale(1.02);
+    }
+    .hero-content {
+      position: relative; z-index: 2; width: 100%; max-width: 1400px;
+      margin: 0 auto; padding: 150px 32px 85px;
+    }
+    .hero-kicker, .eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      color: #e4e4e7; font-size: 11px; font-weight: 900;
+      letter-spacing: .17em; text-transform: uppercase;
+    }
+    .hero-kicker { margin-bottom: 24px; }
+    .hero-kicker::before, .eyebrow::before {
+      content: ""; width: 30px; height: 2px; background: var(--red);
+    }
+    .hero-title {
+      max-width: 1050px; font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(3.8rem, 9vw, 9rem); font-weight: 900;
+      line-height: .84; letter-spacing: -.075em; text-transform: uppercase; font-style: italic;
+    }
+    .hero-title .red { color: var(--red); }
+    .hero-description {
+      max-width: 650px; margin-top: 32px; color: #d4d4d8;
+      font-size: 15px; line-height: 1.8;
+    }
+
+    /* GENERAL */
+    .section { max-width: 1400px; margin: 0 auto; padding: 110px 32px; }
+    .eyebrow { color: var(--red); font-size: 11px; letter-spacing: .16em; }
+    .section-heading {
+      margin-top: 20px; max-width: 900px;
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(3rem, 6.5vw, 6.5rem);
+      font-weight: 800; line-height: .88; letter-spacing: -.065em; text-transform: uppercase;
+    }
+    .section-heading em { color: var(--red); font-style: italic; }
+    .section-text { max-width: 680px; margin-top: 24px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+    /* EVENT DETAILS */
+    .details-section { background: #0b0b0b; border-top: 1px solid #151515; border-bottom: 1px solid #151515; }
+    .details-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 58px;
+    }
+    .detail-card {
+      min-height: 190px; padding: 30px; background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .detail-label {
+      color: var(--red); font-size: 10px; font-weight: 900;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    .detail-card strong {
+      display: block; margin-top: 25px;
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.25rem, 2vw, 1.8rem);
+      line-height: 1.1; letter-spacing: -.04em; text-transform: uppercase;
+    }
+    .detail-card p { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    /* EVENTS */
+    .events-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 55px;
+    }
+    .event-card {
+      min-height: 185px; padding: 30px; background: #111;
+      border: 1px solid var(--border); transition: border-color .25s ease, transform .25s ease;
+    }
+    .event-card:hover { border-color: var(--red); transform: translateY(-4px); }
+    .event-number { color: var(--red); font-size: 11px; font-weight: 900; letter-spacing: .15em; }
+    .event-card h3 {
+      margin-top: 38px; font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.5rem, 2.7vw, 2.3rem); line-height: .95;
+      letter-spacing: -.05em; text-transform: uppercase;
+    }
+
+    /* PARTICIPATION */
+    .participation-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 55px;
+    }
+    .participation-card {
+      min-height: 270px; padding: 42px; background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .participation-card .detail-label { display: block; }
+    .participation-card h3 {
+      margin-top: 35px; font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); line-height: .9;
+      letter-spacing: -.06em; text-transform: uppercase;
+    }
+    .participation-card p { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+    /* CTA */
+    .final-cta {
+      padding: 125px 32px; text-align: center;
+      background: radial-gradient(circle at center, rgba(220,38,38,.16), transparent 48%), #050505;
+    }
+    .final-cta .eyebrow { justify-content: center; }
+    .final-cta h2 {
+      max-width: 1000px; margin: 25px auto 0;
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(3.5rem, 8vw, 8rem);
+      font-weight: 900; font-style: italic; line-height: .82;
+      letter-spacing: -.075em; text-transform: uppercase;
+    }
+    .final-cta h2 span { color: var(--red); }
+    .final-cta p { max-width: 560px; margin: 28px auto; color: var(--muted); line-height: 1.7; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: 0 24px; background: var(--red); color: #fff;
+      border: 1px solid var(--red); font-size: 11px; font-weight: 900;
+      text-transform: uppercase; letter-spacing: .09em; transition: transform .25s ease, background .25s ease;
+    }
+    .btn:hover { background: #ef2b2b; transform: translateY(-3px); }
+
+    /* UNIVERSITY AFFILIATION */
+    .university-affiliation {
+      background: #050505; border-top: 1px solid #292929; border-bottom: 1px solid #292929;
+      padding: 80px 20px; text-align: center;
+    }
+    .university-inner {
+      max-width: 900px; margin: 0 auto; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .university-logo { width: 120px; height: 120px; object-fit: contain; margin: 0 auto 28px; }
+    .university-line { width: 55px; height: 3px; background: var(--red); margin: 0 auto 22px; }
+    .university-kicker {
+      margin: 0 0 10px; color: #aaa; font-size: 12px; font-weight: 800;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .university-affiliation h2 {
+      margin: 0; color: #fff; font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.05;
+      font-weight: 800; letter-spacing: -.035em;
+    }
+    .university-affiliation h2 span { color: var(--red); }
+    .university-location { margin: 16px 0 0; color: #888; font-size: 14px; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); background: #030303; }
+    .footer-inner { max-width: 1400px; margin: auto; padding: 70px 32px 30px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 50px; }
+    .footer-brand { display: flex; align-items: center; gap: 14px; }
+    .footer-logo { width: 52px; height: 52px; object-fit: contain; }
+    .footer-brand-text strong {
+      display: block; font-family: "Space Grotesk", sans-serif; font-size: 17px;
+      font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .footer-brand-text span {
+      display: block; margin-top: 4px; color: var(--muted); font-size: 10px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+    }
+    .footer-links {
+      display: flex; flex-wrap: wrap; justify-content: flex-end;
+      gap: 20px 28px; max-width: 650px;
+    }
+    .footer-links a {
+      color: #a1a1aa; font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .08em; transition: color .25s ease;
+    }
+    .footer-links a:hover { color: white; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 70px; padding-top: 22px; border-top: 1px solid #181818;
+      color: #71717a; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+    .socials { display: flex; gap: 20px; }
+    .socials a:hover { color: var(--red); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 1050px) {
+      .nav-inner { padding: 0 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .menu-btn { display: block; }
+      .nav.mobile-open { height: auto; }
+      .nav.mobile-open .nav-links {
+        display: flex; position: absolute; top: 76px; left: 0; right: 0;
+        padding: 25px 20px 30px; flex-direction: column; align-items: flex-start;
+        gap: 20px; background: rgba(5,5,5,.98); border-bottom: 1px solid var(--border);
+      }
+      .hero-content { padding: 130px 20px 65px; }
+      .hero-title { font-size: clamp(3.5rem, 15vw, 7rem); }
+      .section { padding: 85px 20px; }
+      .details-grid { grid-template-columns: repeat(2, 1fr); }
+      .events-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { padding: 55px 20px 25px; }
+      .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .footer-links { justify-content: flex-start; }
+      .footer-bottom { gap: 20px; margin-top: 50px; }
+    }
+    @media (max-width: 600px) {
+      .brand-name { font-size: 11px; }
+      .brand-logo { width: 40px; height: 40px; }
+      .hero { min-height: 72svh; }
+      .hero-title { font-size: 3.4rem; }
+      .hero-description { font-size: 14px; }
+      .section-heading { font-size: 3rem; }
+      .details-grid, .events-grid, .participation-grid { grid-template-columns: 1fr; }
+      .detail-card { min-height: 155px; }
+      .event-card { min-height: 145px; }
+      .event-card h3 { margin-top: 25px; }
+      .participation-card { min-height: 230px; padding: 30px; }
+      .final-cta { padding: 95px 20px; }
+      .final-cta h2 { font-size: 3.5rem; }
+      .university-affiliation { padding: 65px 20px 70px; }
+      .university-logo { width: 90px; height: 90px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/lautech-table-tennis-logo.png" alt="LAUTECH Table Tennis" class="brand-logo">
+        <div class="brand-name">LAUTECH <span>SMASHERS</span></div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="players.html">Players</a>
+        <a href="fixtures.html">Fixtures</a>
+        <a href="results.html">Results</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="news.html">News</a>
+        <a href="training.html">Training</a>
+        <a href="tournament.html" class="active">Tournament</a>
+      </nav>
+
+      <a href="contact.html" class="nav-cta">Contact</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image"></div>
+      <div class="hero-content reveal">
+        <div class="hero-kicker">LAUTECH SMASHERS • TOURNAMENT</div>
+        <h1 class="hero-title">END OF THE YEAR<br><span class="red">COMPETITION</span></h1>
+        <p class="hero-description">
+          Four days of table tennis competition bringing the LAUTECH community together
+          through skill, sportsmanship and the love of the game.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="reveal">
+        <div class="eyebrow">The Competition</div>
+        <h2 class="section-heading">Four days. <em>One table.</em></h2>
+        <p class="section-text">
+          Join the End-of-the-Year Table Tennis Competition hosted by LAUTECH Smashers.
+          Registration is free and the competition is open to LAUTECH team members and staff.
+        </p>
+      </div>
+    </section>
+
+    <section class="details-section">
+      <div class="section">
+        <div class="reveal">
+          <div class="eyebrow">Event Information</div>
+          <h2 class="section-heading">Mark the <em>dates.</em></h2>
+        </div>
+
+        <div class="details-grid">
+          <article class="detail-card reveal">
+            <div class="detail-label">Competition Dates</div>
+            <strong>December 7–10, 2026</strong>
+            <p>Four days of table tennis action</p>
+          </article>
+          <article class="detail-card reveal">
+            <div class="detail-label">Daily Start Time</div>
+            <strong>10:00 AM</strong>
+            <p>Competition starts at 10 in the morning</p>
+          </article>
+          <article class="detail-card reveal">
+            <div class="detail-label">Venue</div>
+            <strong>LAUTECH Indoor Sports Hall</strong>
+            <p>Maracana, LAUTECH, Ogbomoso</p>
+          </article>
+          <article class="detail-card reveal">
+            <div class="detail-label">Registration</div>
+            <strong>Free Entry</strong>
+            <p>No registration fee</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="reveal">
+        <div class="eyebrow">Competition Categories</div>
+        <h2 class="section-heading">Choose your <em>event.</em></h2>
+        <p class="section-text">The competition will feature six event categories.</p>
+      </div>
+
+      <div class="events-grid">
+        <article class="event-card reveal"><div class="event-number">EVENT 01</div><h3>Male Singles</h3></article>
+        <article class="event-card reveal"><div class="event-number">EVENT 02</div><h3>Female Singles</h3></article>
+        <article class="event-card reveal"><div class="event-number">EVENT 03</div><h3>Male Doubles</h3></article>
+        <article class="event-card reveal"><div class="event-number">EVENT 04</div><h3>Mixed Doubles</h3></article>
+        <article class="event-card reveal"><div class="event-number">EVENT 05</div><h3>Veteran Singles</h3></article>
+        <article class="event-card reveal"><div class="event-number">EVENT 06</div><h3>Teams Event</h3></article>
+      </div>
+    </section>
+
+    <section class="details-section">
+      <div class="section">
+        <div class="reveal">
+          <div class="eyebrow">Who Can Participate</div>
+          <h2 class="section-heading">The LAUTECH <em>community.</em></h2>
+        </div>
+        <div class="participation-grid">
+          <article class="participation-card reveal">
+            <span class="detail-label">Eligibility</span>
+            <h3>LAUTECH team members and staff</h3>
+            <p>The competition is open to LAUTECH team members and staff.</p>
+          </article>
+          <article class="participation-card reveal">
+            <span class="detail-label">Awards</span>
+            <h3>Medals &amp; certificates</h3>
+            <p>Medals and certificates will be awarded to winners.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="reveal">
+        <div class="eyebrow">Questions and Enquiries</div>
+        <h2>Ready to<br><span>Compete?</span></h2>
+        <p>For enquiries about the End-of-the-Year Table Tennis Competition, contact LAUTECH Smashers using the contact details on our website.</p>
+        <a href="contact.html" class="btn">Contact The Team</a>
+      </div>
+    </section>
+  </main>
+
+  <section class="university-affiliation reveal">
+    <div class="university-inner">
+      <img src="assets/images/lautech-university-logo.png" alt="Official Ladoke Akintola University of Technology logo" class="university-logo">
+      <div class="university-line"></div>
+      <p class="university-kicker">Proudly representing</p>
+      <h2>Ladoke Akintola University of Technology <span>(LAUTECH)</span></h2>
+      <p class="university-location">Ogbomoso, Oyo State, Nigeria</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a href="index.html" class="footer-brand">
+          <img src="assets/images/lautech-table-tennis-logo.png" alt="LAUTECH Smashers Logo" class="footer-logo">
+          <div class="footer-brand-text">
+            <strong>LAUTECH Smashers</strong>
+            <span>Table Tennis • Ogbomoso</span>
+          </div>
+        </a>
+
+        <nav class="footer-links">
+          <a href="about.html">About</a>
+          <a href="players.html">Players</a>
+          <a href="fixtures.html">Fixtures</a>
+          <a href="results.html">Results</a>
+          <a href="tournaments.html">Tournaments</a>
+          <a href="training.html">Training</a>
+          <a href="news.html">News</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="year"></span> LAUTECH Smashers</div>
+        <div class="socials">
+          <a href="https://www.instagram.com/lautech_smashers?stkn=MWw1ZDh3ZzFrcGdrbQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://vm.tiktok.com/ZS9A91NDXmF15-yi8RN/" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const navbar = document.getElementById("navbar");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const open = navbar.classList.toggle("mobile-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.textContent = open ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navbar.classList.remove("mobile-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(element => revealObserver.observe(element));
+  </script>
+</body>
+</html>

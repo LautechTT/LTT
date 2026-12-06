@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>Player Profile | LAUTECH Smashers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--red:#dc2626;--muted:#a1a1aa;--black:#050505;--card:#171717}*{box-sizing:border-box}body{margin:0;background:var(--black);color:#fff;font-family:Inter,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}.nav{height:76px;border-bottom:1px solid #292929;display:flex;align-items:center;padding:0 max(20px,calc((100% - 1200px)/2));}.brand{font-family:'Space Grotesk',sans-serif;font-weight:900;letter-spacing:.08em}.brand span{color:var(--red)}main{max-width:1000px;margin:0 auto;padding:70px 22px}.back{color:#f87171;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.profile{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:45px;align-items:center;margin-top:35px}.portrait{min-height:420px;background:linear-gradient(145deg,#333,#111 55%,#050505);border:1px solid #444;display:grid;place-items:center;overflow:hidden}.portrait img{width:100%;height:100%;min-height:420px;object-fit:cover}.initials{font:900 100px 'Space Grotesk',sans-serif;color:#ddd}.eyebrow{color:var(--red);font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.name{font:900 clamp(2.5rem,7vw,5rem)/.95 'Space Grotesk',sans-serif;letter-spacing:-.06em;margin:14px 0}.role{color:#fca5a5;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}.stat{background:#171717;border:1px solid #333;padding:13px 16px;min-width:110px}.stat small{display:block;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.stat strong{display:block;margin-top:6px}.bio{color:#c4c4c8;line-height:1.8;white-space:pre-wrap}.message{color:#aaa;margin-top:30px}@media(max-width:700px){main{padding:45px 18px}.profile{grid-template-columns:1fr;gap:25px}.portrait,.portrait img{min-height:330px}.initials{font-size:80px}}
+  </style>
+</head>
+<body>
+  <header class="nav"><a class="brand" href="index.html">LAUTECH <span>SMASHERS</span></a></header>
+  <main>
+    <a class="back" href="players.html">← Back to players</a>
+    <div id="profileContent" class="message">Loading player profile…</div>
+  </main>
+  <script>
+    (() => {
+      const SUPABASE_URL = "https://qtfhhqtyrlciltojnfgt.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xR94Lgw3U64rjYQxwM_Q_A_amwFU9Mg";
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      const root = document.getElementById('profileContent');
+      const id = new URLSearchParams(window.location.search).get('id');
+      const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      if (!id) { root.textContent = 'No player was selected.'; return; }
+      client.from('players').select('id,name,role,playing_category,bio,photo_url,star_rating,player_level,is_published').eq('id', id).eq('is_published', true).maybeSingle().then(({data,error}) => {
+        if (error || !data) { root.textContent = 'This player profile is unavailable or is no longer published.'; return; }
+        const photo = (() => { try { const u = new URL(data.photo_url || ''); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch (_) { return ''; } })();
+        const rating = Math.max(0, Math.min(5, Number(data.star_rating) || 0));
+        root.className = 'profile';
+        root.innerHTML = `<div class="portrait">${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(data.name)}">` : `<span class="initials">${escapeHtml(String(data.name || 'P').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</span>`}</div><section><div class="eyebrow">LAUTECH Smashers · Player profile</div><h1 class="name">${escapeHtml(data.name || 'Player')}</h1><div class="role">${escapeHtml(data.role || data.playing_category || 'Player')}</div><div class="stats"><div class="stat"><small>Rank</small><strong>${escapeHtml(data.player_level || 'Unranked')}</strong></div><div class="stat"><small>Rating</small><strong>${rating}/5 ★</strong></div><div class="stat"><small>Category</small><strong>${escapeHtml(data.playing_category || '—')}</strong></div></div><p class="bio">${escapeHtml(data.bio || 'Player biography has not been added yet.')}</p></section>`;
+        document.title = `${data.name || 'Player'} | LAUTECH Smashers`;
+      });
+    })();
+  </script>
+</body>
+</html>
